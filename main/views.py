@@ -598,7 +598,7 @@ def commande(request):
                             'name':i.product.name,
                             'qty':i.qty,
                             'price':i.product.sellprice,
-                            'total':round(i.product.sellprice * i.qty, 2),
+                            'total':round(i.product.prixnet * i.qty, 2),
                             'remise':i.product.remise,
                             'productid':i.product.id,
                             'uniqcode':i.product.uniqcode
@@ -609,7 +609,7 @@ def commande(request):
                 #     totalofnotdispounible+=i.total
                 cart.total=0
                 cart.save()
-            # rep 4aydowz commande
+                
             else:
                 if i.product.stocktotal>0:
                     diff = int(i.qty) - int(i.product.stocktotal)
@@ -627,7 +627,6 @@ def commande(request):
                             'uniqcode':i.product.uniqcode
                         }
                         itemsdisponible.append(item)
-                        # difference in reliquat
                         totalofnotdispounible+=round(i.product.prixnet * diff, 2)
                         item={
                             'ref':i.product.ref,
@@ -672,11 +671,11 @@ def commande(request):
                     i.delete()
                 cart.total=0
                 cart.save()
-        # if request.user.groups.first().name=='clients' and totalofdispounible == 0:
-        #     return JsonResponse({
-        #         'valid':False,
-        #         'message': 'Stock null panier'
-        #     })
+        if request.user.groups.first().name=='clients' and totalofdispounible == 0:
+            return JsonResponse({
+                'valid':False,
+                'message': 'Stock null panier'
+            })
         notesorder=request.POST.get('notesorder')
         cmndfromclient=request.POST.get('cmndfromclient')
         if cmndfromclient == 'true':

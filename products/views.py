@@ -6820,13 +6820,14 @@ def getcommandnumber(request):
             'clientcode':order.client.code,
             'salsemanid':order.salseman.id if order.salseman else None,
             'date':order.date,
+            'total':order.total,
             'items':[]
         }
         orderstosend.append(orderdata)
         orderitems=Orderitem.objects.filter(order=order)
         thisordertotal=0
         for item in orderitems:
-            thisordertotal+=round(item.product.sellprice*item.qty, 2)
+            thisordertotal+=round(item.product.prixnet*item.qty, 2)
             orderitemsdata={
                 'ordernumber':item.order.order_no,
                 #uniqcode will be the connection
@@ -6837,7 +6838,6 @@ def getcommandnumber(request):
             }
             orderdata['items'].append(orderitemsdata)
             #orderitemsstosend.append(orderitemsdata)
-        orderdata['total']=thisordertotal
     orders.update(senttoserver=True)
     return JsonResponse({
         'success':True,
@@ -6877,7 +6877,7 @@ def sendcommandstoserver(request):
                 #uniqcode will be the connection
                 'uniqcode':item.product.uniqcode,
                 'qty':item.qty,
-                'price':item.price,
+                'price':item.prixnet,
                 'total':item.total,
             }
             orderdata['items'].append(orderitemsdata)
