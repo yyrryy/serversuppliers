@@ -6825,9 +6825,7 @@ def getcommandnumber(request):
         }
         orderstosend.append(orderdata)
         orderitems=Orderitem.objects.filter(order=order)
-        thisordertotal=0
         for item in orderitems:
-            thisordertotal+=round(item.product.prixnet*item.qty, 2)
             orderitemsdata={
                 'ordernumber':item.order.order_no,
                 #uniqcode will be the connection
