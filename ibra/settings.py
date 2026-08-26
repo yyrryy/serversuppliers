@@ -98,6 +98,7 @@ WSGI_APPLICATION = 'ibra.wsgi.application'
 usesqlite = os.getenv('DEBUG')=='True' or os.getenv('HOME')=='/home/aaliali'
 print('usesqlite', usesqlite)
 if usesqlite:
+    DEBUG = True
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',

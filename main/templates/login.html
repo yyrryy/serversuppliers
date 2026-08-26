@@ -9,6 +9,10 @@
     <div class="login-container">
         <!-- Brand Header -->
         <div class="login-brand">
+        </div>
+        
+        <!-- Login Card -->
+        <div class="login-card">
             <div class="brand-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2L2 7l10 5 10-5-10-5z"/>
@@ -19,10 +23,6 @@
             </div>
             <h1 class="brand-title">Gzenaya Auto<span>Parts</span></h1>
             <p class="brand-subtitle">Premium Automotive Solutions</p>
-        </div>
-
-        <!-- Login Card -->
-        <div class="login-card">
             <div class="card-header">
                 <h2>Connecter</h2>
             </div>
@@ -138,24 +138,7 @@
         </div>
     </div>
 
-    <!-- Vehicle Silhouette (Decorative) -->
-    <div class="vehicle-silhouette">
-        <svg viewBox="0 0 800 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M80 140 L100 100 L140 80 L200 70 L260 65 L320 60 L380 58 L440 60 L500 65 L560 70 L620 80 L660 100 L680 140 L80 140Z"
-            fill="url(#carGrad)" opacity="0.15"/>
-            <circle cx="180" cy="140" r="28" stroke="url(#carGrad)" stroke-width="3" opacity="0.3"/>
-            <circle cx="580" cy="140" r="28" stroke="url(#carGrad)" stroke-width="3" opacity="0.3"/>
-            <circle cx="180" cy="140" r="16" fill="url(#carGrad)" opacity="0.15"/>
-            <circle cx="580" cy="140" r="16" fill="url(#carGrad)" opacity="0.15"/>
-            <defs>
-                <linearGradient id="carGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#4A90D9"/>
-                    <stop offset="50%" stop-color="#6C5CE7"/>
-                    <stop offset="100%" stop-color="#4A90D9"/>
-                </linearGradient>
-            </defs>
-        </svg>
-    </div>
+    
 </div>
 
 <style>
@@ -165,7 +148,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #0b0e14;
+        background: url('media/loginbg.png');
         position: relative;
         overflow: hidden;
         padding: 20px;
@@ -228,7 +211,7 @@
         font-size: 28px;
         font-weight: 700;
         letter-spacing: -0.5px;
-        color: #f0f4fc;
+        color: white;
         margin: 0;
     }
 
