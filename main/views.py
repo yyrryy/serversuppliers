@@ -51,11 +51,11 @@ def searchrefphone(request):
     ref=request.GET.get('ref').strip()
     a=""
     if not '+' in ref:
-        products=Produit.objects.filter(ref__istartswith=ref).order_by('-stocktotal')
+        products=Produit.objects.filter(ref__istartswith=ref, isactive=True).order_by('-stocktotal')
         q_objects = Q()
 
         q_objects &= (Q(ref__icontains=ref) | Q(coderef__icontains=ref) | Q(name__icontains=ref) | Q(category__name__icontains=ref) |  Q(mark__name__icontains=ref) |  Q(equivalent__icontains=ref)  |  Q(refeq1__icontains=ref) |  Q(refeq2__icontains=ref)  |  Q(block__icontains=ref) | Q(refeq1__icontains=ref) | Q(refeq1__icontains=ref) | Q(sellprice__icontains=ref)  | Q(buyprice__icontains=ref)  | Q(cars__icontains=ref)  | Q(diametre__icontains=ref))
-        products=products | Produit.objects.filter(q_objects).exclude(sellprice=0).order_by('-stocktotal')[:50]
+        products=products | Produit.objects.filter(q_objects).filter(isactive=True).exclude(sellprice=0).order_by('-stocktotal')
         apiproducts=req.get(f'http://167.71.77.64/searcher/searchforibra?ref={ref}')
         oem=''
         if len(products)==0:
@@ -227,7 +227,7 @@ def searchrefphone(request):
             if term:
                 # term = ''.join(char for char in term if char.isalnum())
                 q_objects &= (Q(ref__icontains=term) | Q(coderef__icontains=term) | Q(name__icontains=term) | Q(category__name__icontains=term) |  Q(mark__name__icontains=term) |  Q(equivalent__icontains=term)  |  Q(refeq1__icontains=term) |  Q(refeq2__icontains=term)  |  Q(block__icontains=term) | Q(refeq1__icontains=term) | Q(refeq1__icontains=term) | Q(sellprice__icontains=term)  | Q(buyprice__icontains=term)  | Q(cars__icontains=term)  | Q(diametre__icontains=term))
-        products=Produit.objects.filter(q_objects).exclude(sellprice=0).order_by('-stocktotal')[:50]
+        products=Produit.objects.filter(q_objects, isactive=True).exclude(sellprice=0).order_by('-stocktotal')[:50]
         
         #products = Produit.objects.filter(Q(ref__icontains=ref) | Q(name__icontains=ref) | Q(cars__icontains=ref) | Q(coderef__icontains=ref) | Q(equivalent__icontains=ref) | Q(refeq1__icontains=ref) | Q(refeq2__icontains=ref) | Q(refeq3__icontains=ref) | Q(refeq4__icontains=ref) | Q(diametre__icontains=ref))
         brands = [product.mark for product in products if product.mark]
