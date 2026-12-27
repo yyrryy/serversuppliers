@@ -235,7 +235,19 @@
   
   <div class="similars mt-2"></div>
 </div>
+<div style="position: fixed; width: 100%; right: 0; bottom: 0; z-index: 9999; background: white;" class="col-1 rounded p-2 categorytitle  border border-2 bg-white">
+    <div class="d-flex justify-content-between align-items-center">
+      <!-- <a href="/catalogpage" class="bi bi-arrow-left me-2 btn text-primary">Catalog</a>
+      <div>
+        {{category.title.upper}}
+      </div> -->
+      <input type="text" placeholder="Chercher dans {{category|upper}}" aria-describedby="button-addon1" class="form-control border bg-light text-center" id="searchbox">
+      <div class="bg-white text-center">
+        </div>
 
+      
+      
+    </div>
 {% endblock %}
 
 {% block js %}
@@ -290,27 +302,27 @@
             }) 
         }
    }) 
-  // let pdctscards = document.querySelectorAll('.products-list__item')
-  // function pdctsliveSearch(e) {
-  //   console.log(e.target.value)
-  //   //Use innerText if all contents are visible
-  //   //Use textContent for including hidden elements
-  //   for (var i = 0; i < cards.length; i++) {
-  //       if(cards[i].textContent.toLowerCase()
-  //               .includes(e.target.value.toLowerCase())) {
-  //                   cards[i].classList.remove("d-none");
-  //       } else {
-  //           cards[i].classList.add("d-none");
-  //       }
-  //   }
-  // }
-  // let pdctssearchInput = document.getElementById('searchbox');
+  let pdctscards = document.querySelectorAll('.products-list__item')
+  function pdctsliveSearch(e) {
+    console.log(e.target.value)
+    //Use innerText if all contents are visible
+    //Use textContent for including hidden elements
+    for (var i = 0; i < cards.length; i++) {
+        if(cards[i].textContent.toLowerCase()
+                .includes(e.target.value.toLowerCase())) {
+                    cards[i].classList.remove("d-none");
+        } else {
+            cards[i].classList.add("d-none");
+        }
+    }
+  }
+  let pdctssearchInput = document.getElementById('searchbox');
 
-  // pdctssearchInput.addEventListener('keyup', (e) => {
-  //     console.log('rr')
-  //     clearTimeout(typingTimer);
-  //     typingTimer = setTimeout(pdctsliveSearch(e), typeInterval);
-  // });
+  pdctssearchInput.addEventListener('keyup', (e) => {
+      console.log('rr')
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(pdctsliveSearch(e), typeInterval);
+  });
    $(window).ready(function(){
     
    })
