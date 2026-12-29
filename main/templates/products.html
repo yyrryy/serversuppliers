@@ -60,7 +60,16 @@
 <div class="row" style="margin: 0 5px;">
   
   
-  <div>
+  <div style="position: relative;">
+    <div style="position: sticky; top: 0; z-index: 1020;"
+         class="rounded p-2 categorytitle border bg-white w-100">
+
+        <input type="text"
+               placeholder="Chercher dans {{category|upper}}"
+               class="form-control border bg-light text-center"
+               id="searchbox">
+    </div>
+
     
     <!-- products holder -->
     <div class="block-split__item block-split__item-content col-auto mt-3">
@@ -198,38 +207,10 @@
         </div>
       </div>
     </div>
-  
-     <!-- cart 
-     <div class="col-md-4 borders cartdd">
-    <div class="sticky-top card-header text-center d-flex justify-content-between align-items-center">
-      <small>
-          Bon de commande
-      </small>
-      <button class="btn clearcommande bi bi-trash-fill text-danger" onclick="clearcommande()">
-      </button>
-    </div>
-      <div class="col-5 fitscreen bg-white shadow rounded px-2 w-100">
-      
-      
-      <table class="table table-striped table-bordered table-hover">
-          <thead>
-          <tr>
-              <th >ref</th>
-              <th >article</th>
-              <th style="width: 5%;">Qty</th>
-              <th style="width: 5%;">total</th>
-          </tr>
-          </thead>
-          <tbody class="commande-table">
-              
-          </tbody>
-      </table>
-      
-      </div>
-      
-  </div>-->
+
+    
   </div>
-</div>
+  
   
 <div class="similarsholder p-2" style="position: fixed; top:0;right: 0;width: 25%; height: 100vh;overflow-y: scroll;z-index: 9999;display: none; background: #f5f5f5; box-shadow: black -3px 3px 19px 0px;">
   
