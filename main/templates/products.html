@@ -61,16 +61,33 @@
   
   
   <div style="position: relative;">
-    <div style="position: sticky; top: 0; z-index: 1020;"
-         class="rounded p-2 categorytitle border bg-white w-100">
-
-        <input type="text"
+    <div style="position: fixed; bottom: 0; z-index: 1020;"
+         class="rounded p-2 categorytitle border bg-white w-100 d-flex justify-content-between align-items-center">
+        <button class="btn btn-outline-primary">
+                  {% if previousctg %}
+                  <a href="/categories/products/{{previousctg.id}}">
+                    Precedent
+                  </a>
+                  
+                  {% endif %}
+                </button>
+                <div style="width: 50%;">
+                  <input type="text"
                placeholder="Chercher dans {{category|upper}}"
                class="form-control border bg-light text-center"
                id="searchbox">
+                </div>
+                <button class="btn btn-outline-primary">
+                  {% if nextctg %}
+                  <a href="/categories/products/{{nextctg.id}}">
+                    Suivant
+                  </a>
+                  {% endif %}
+                </button>
+        
     </div>
 
-    
+
     <!-- products holder -->
     <div class="block-split__item block-split__item-content col-auto mt-3">
       <div class="block">
@@ -271,9 +288,10 @@
             }) 
         }
    }) 
-  let pdctscards = document.querySelectorAll('.products-list__item')
+  let typingTimer;
+  let typeInterval = 500;
+  let cards = document.querySelectorAll('.products-list__item')
   function pdctsliveSearch(e) {
-    console.log(e.target.value)
     //Use innerText if all contents are visible
     //Use textContent for including hidden elements
     for (var i = 0; i < cards.length; i++) {
