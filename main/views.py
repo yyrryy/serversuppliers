@@ -607,10 +607,22 @@ def commande(request):
                         }
                         itemsdisponible.append(item)
                     i.delete()
-                # else:
-                #     totalofnotdispounible+=i.total
-                cart.total=0
-                cart.save()
+                else:
+                    totalofnotdispounible+=round(i.product.prixnet * i.qty, 2)
+                    item={
+                        'ref':i.product.ref,
+                        'name':i.product.name,
+                        'qty':i.qty,
+                        'price':i.product.sellprice,
+                        'total':round(i.product.prixnet * i.qty, 2),
+                        'remise':i.product.remise,
+                        'uniqcode':i.product.uniqcode,
+                        'productid':i.product.id,
+                    }
+                    itemsnotdisponible.append(item)
+                    i.delete()
+                    cart.total=0
+                    cart.save()
                 
             else:
                 if i.product.stocktotal>0:
